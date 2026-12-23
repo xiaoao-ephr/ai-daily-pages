@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 前沿简报{% if page.archive %} · 日报汇总{% endif %}</title>
+  <link rel="alternate" type="application/atom+xml" title="AI 前沿简报" href="{{ '/feed-zh.xml' | relative_url }}">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182f50;
+      --body: #34465d;
+      --muted: #526883;
+      --link: #0757dc;
+      --rule: #dce9f7;
+      --gutter: clamp(1.2rem, 5vw, 3.75rem);
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Zen Hei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f4f7fb;
+      color: var(--body);
+    }
+
+    .brief {
+      max-width: 49rem;
+      margin: clamp(0rem, 3vw, 2.5rem) auto;
+      background: #fff;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .45rem;
+      padding: clamp(1.4rem, 4vw, 2.15rem) var(--gutter);
+      border-top: 3px solid #005bff;
+      border-bottom: 1px solid var(--rule);
+      background: linear-gradient(115deg, #fff 36%, #eff5ff);
+    }
+
+    .masthead h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(1.65rem, 4vw, 2.2rem);
+      line-height: 1.16;
+      letter-spacing: -0.045em;
+    }
+
+    .edition-date {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.1em;
+    }
+
+    .brief-content {
+      display: flow-root;
+      padding: 1.65rem var(--gutter) 2.85rem;
+      font-size: 0.9375rem;
+      line-height: 1.66;
+      overflow-wrap: anywhere;
+    }
+
+    .brief-content h2 {
+      margin: 1.85rem 0 0.95rem;
+      padding: 0.35rem 0.7rem;
+      border-inline-start: 3px solid #236cff;
+      background: linear-gradient(90deg, #eff5ff, #f8fbff);
+      color: #134193;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .brief-content h3 {
+      margin: 1.15rem 0 0.32rem;
+      color: var(--muted);
+      font-size: 0.775rem;
+      font-weight: 500;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .brief-content h2 + h3 { margin-top: 0; }
+    .brief-content details { margin-top: 1.6rem; }
+    .brief-content summary {
+      cursor: pointer;
+      padding: 0.55rem 0.8rem;
+      color: #134193;
+      background: #eff5ff;
+      font-weight: 600;
+    }
+
+    .brief-content h3 a,
+    .brief-content h3:not(:has(a)) {
+      font-size: 1.025rem;
+      font-weight: 700;
+    }
+
+    .brief-content p { margin: 0.26rem 0 0; }
+    .brief-content strong { color: #194988; }
+    .brief-content h3 + p + p:has(> strong:first-child) {
+      margin-top: 0.62rem;
+      padding: 0.58rem 0.85rem 0.68rem;
+      border-inline-start: 3px solid #528bff;
+      border-radius: 0 0.4rem 0.4rem 0;
+      background: #f0f6ff;
+      color: #263f61;
+    }
+
+    .brief-content h3 + p + p > strong:first-child {
+      display: block;
+      margin-bottom: 0.1rem;
+      color: #064fc5;
+      font-weight: 700;
+    }
+
+    .brief-content > :first-child { margin-top: 0; }
+
+    .brief-content a {
+      color: var(--link);
+      text-decoration-color: #a8c6ff;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.19em;
+    }
+
+    .brief-content a:hover,
+    .brief-content a:focus-visible {
+      color: #133f78;
+      text-decoration-color: currentColor;
+    }
+
+    .brief a:focus-visible {
+      outline: 2px solid #005bff;
+      outline-offset: 2px;
+    }
+
+    .masthead a, .archive-footer a {
+      color: #30578d;
+      font-size: 0.85rem;
+      text-underline-offset: 0.22em;
+    }
+
+    .archive-latest h2 { margin-top: 0; }
+    .brief-content .issue-link {
+      display: block;
+      color: var(--body);
+      text-decoration: none;
+    }
+
+    .issue-link time {
+      display: block;
+      margin-bottom: 0.8rem;
+      color: var(--ink);
+      font-size: clamp(1.28rem, 3vw, 1.5rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .issue-headline {
+      display: block;
+      margin: 0.42rem 0;
+      padding-left: 1.25rem;
+      text-indent: -1.25rem;
+    }
+
+    .issue-action {
+      display: inline-block;
+      margin-top: 0.82rem;
+      padding: 0.45rem 1.15rem;
+      border-radius: 0.4rem;
+      background: #0757dc;
+      color: white;
+      font-weight: 600;
+    }
+
+    .issue-link:hover .issue-action, .issue-link:focus-visible .issue-action {
+      background: #1245a2;
+    }
+
+    .issue-row, .archive-footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.3rem;
+      padding: 0.68rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .issue-row { justify-content: space-between; border-bottom: 1px solid var(--rule); }
+    .archive-footer { margin-top: 1.8rem; border-top: 1px solid var(--rule); padding-bottom: 0; }
+    .brief-content .archive-footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="brief" aria-labelledby="brief-title">
+    <header class="masthead">
+        <h1 id="brief-title">AI 前沿简报</h1>
+        {% if page.archive %}
+        <a href="{{ '/feed-zh.xml' | relative_url }}">订阅 RSS</a>
+        {% else %}
+        <p class="edition-date">{{ page.date | date: "%Y.%m.%d" }}</p>
+        {% endif %}
+    </header>
+    <article class="brief-content" aria-labelledby="brief-title">
+      {{ content }}
+      {% unless page.archive %}
+      <nav class="archive-footer" aria-label="浏览简报">
+        <a href="{{ '/' | relative_url }}">← 返回日报汇总</a>
+      </nav>
+      {% endunless %}
+    </article>
+  </main>
+</body>
+</html>
